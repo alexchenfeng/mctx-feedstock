@@ -1,0 +1,56 @@
+context:
+  version: 0.0.71
+  build_number: '0'
+
+package:
+  name: mctx
+  version: ${{ version }}
+
+source:
+- url: https://files.pythonhosted.org/packages/source/m/mctx/mctx-${{ version }}.tar.gz
+  sha256: f1546009fe5d714a10a200ffeb51e5b1ea4710f4b15f96ccb8d9874d9651941d
+
+build:
+  number: ${{ build_number }}
+  script: ${{ PYTHON }} -m pip install .
+  noarch: python
+
+requirements:
+  host:
+  - python >=3.11
+  - flit-core >=3.2,<4
+  - pip
+  run:
+  - python >=3.11
+  - chex >=0.1.91
+  - jax >=0.7.0
+  - jaxlib >=0.7.0
+  # - absl-py >=2.3.1 # extra == "examples"
+  # - pygraphviz >=1.7 # extra == "examples"
+  # - absl-py >=2.3.1 # extra == "test"
+  # - numpy >=1.24.1 # extra == "test"
+
+tests:
+- python:
+    imports:
+    - mctx
+    pip_check: true
+
+about:
+  summary: Monte Carlo tree search in JAX.
+  description: |+
+    # Mctx: MCTS-in-JAX
+
+    Mctx is a library with a [JAX](https://github.com/jax-ml/jax)-native
+    implementation of Monte Carlo tree search (MCTS) algorithms such as
+    [AlphaZero](https://deepmind.com/blog/article/alphazero-shedding-new-light-grand-games-chess-shogi-and-go),
+    [MuZero](https://deepmind.com/blog/article/muzero-mastering-go-chess-shogi-and-atari-without-rules), and
+    [Gumbel MuZero](https://openreview.net/forum?id=bERaNdoegnO). For computation
+    speed up, the implementation fully supports JIT-compilation. Search algorithms
+    in Mctx are defined for and operate on batches of inputs, in parallel. This
+    allows to make the most of the accelerators and enables the algorithms to work
+    with large learned environment models parameterized by deep neural networks.
+
+  license: Apache-2.0
+  license_file:
+  - LICENSE
